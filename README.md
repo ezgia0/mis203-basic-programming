@@ -37,3 +37,15 @@
   2. Input: Superior, 1 adult, 1 child (age 5), 2 nights -> Result: 5000.00 TRY
   3. Input: Economy, 4 guests -> Result: Capacity error.
 * **Why does the order of the rules matter?:** The order ensures child age checks are evaluated first to apply correct discounts before regular pricing.
+
+
+## Week 08
+
+AI Tool Used: Gemini
+Prompt Used: Campus Cafe Order Desk ödevi için main.py, cafe.py, storage.py ve data/menu.txt dosyalarının oluşturulması, kodların açıklanması, test edilmesi ve README bölümünün hazırlanması.
+What did you change? Fiş satır hizalamasını ve aynı üründen birden fazla eklenince orders.txt satırında adetlerin tek bir kod:adet çiftinde birleştirilmesini düzenledim.
+Tests:
+- Discount boundary (300 TRY vs. 299 TRY): Subtotal of 300.00 TRY applied a 10% discount (30.00 TRY discount, 270.00 TRY total), whereas a subtotal under 300 TRY applied 0.00 TRY discount.
+- Invalid line in menu.txt: Added an invalid line to menu.txt and verified the program printed a skipped-line message and continued without crashing.
+- Missing menu.txt: Temporarily renamed menu.txt and verified the program printed "data/menu.txt not found. Create it first." and exited cleanly.
+Why three files? cafe.py defines the MenuItem and Order classes along with pricing, stock, and discount rules, storage.py handles reading and writing the text files, and main.py manages user commands and program flow. Separating them into three files makes the program clearer, easier to test, and easier to maintain than putting everything in one long file.
