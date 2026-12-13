@@ -1,0 +1,9 @@
+Orders: 1
+Revenue: 240.00 TRY
+Average order: 240.00 TRY
+Best seller: Cheesecake (2)
+Items sold by category:
+  coffee: 0
+  tea: 1
+  food: 2
+Low stock: Cheesecake (4)
